@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jóvenes Saludables, Mentes Brillantes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to right, #a8edea, #fed6e3);
+      height: 100vh;
+      display: flex;
+    }
+
+    /* MENÚ LATERAL */
+    .menu {
+      width: 220px;
+      background: linear-gradient(to bottom, #38a169, #3182ce);
+      color: white;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu h2 {
+      text-align: center;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .menu button:hover {
+      color: orange;
+    }
+
+    .contenido {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contenedor {
+      background: white;
+      width: 70%;
+      max-width: 900px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      display: none;
+    }
+
+    h1 {
+      color: #2f855a;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button.accion {
+      background: linear-gradient(to right, #38a169, #3182ce);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button.accion:hover {
+      background: linear-gradient(to right, #2f855a, #2b6cb0);
+    }
+
+    .imagenes img {
+      width: 100px;
+      margin: 10px;
+    }
+
+    .pregunta {
+      margin: 20px 0;
+    }
+
+    .historial {
+      text-align: left;
+    }
+
+    .resultado-imc {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- MENÚ -->
+  <div class="menu" id="menu">
+    <h2>🌱 Menú</h2>
+    <button onclick="mostrar('formulario')">🏠 Inicio</button>
+    <button onclick="mostrar('perfil')">👤 Usuario</button>
+    <button onclick="mostrar('peso')">⚖️ Peso y Altura</button>
+    <button onclick="mostrar('ejercicios')">💪 Ejercicios</button>
+    <button onclick="mostrar('historial')">📖 Historial</button>
+    <button onclick="mostrar('juego')">🎮 Juego</button>
+    <button onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
+  </div>
+
+  <div class="contenido">
+    <!-- LOGIN -->
+    <div class="contenedor" id="login" style="display:block;">
+      <h1>Iniciar Sesión</h1>
+      <label>Usuario:</label>
+      <input type="text" id="usuario" placeholder="Usuario">
+      <label>Contraseña:</label>
+      <input type="password" id="password" placeholder="Contraseña">
+      <button class="accion" onclick="login()">Entrar</button>
+    </div>
+
+    <!-- FORMULARIO PRINCIPAL -->
+    <div class="contenedor" id="formulario">
+      <h1>Jóvenes Saludables, Mentes Brillantes</h1>
+      <div class="imagenes">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Frutas">
+        <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Ejercicio">
+        <img src="https://cdn-icons-png.flaticon.com/512/3183/3183463.png" alt="Descanso">
+      </div>
+      <label>Alimentos consumidos:</label>
+      <textarea id="alimentos"></textarea>
+      <label>Horas de sueño:</label>
+      <input type="number" id="descanso">
+      <label>Calorías consumidas:</label>
+      <input type="number" id="calorias">
+      <label>Ejercicio realizado:</label>
+      <input type="text" id="ejercicio">
+      <label>Cómo te sentiste hoy:</label>
+      <input type="text" id="estado" placeholder="Escribe cómo te sentiste">
+      <button class="accion" onclick="guardar()">Guardar Registro</button>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="contenedor" id="perfil">
+      <h1>👤 Usuario</h1>
+      <p><b>Nombre:</b> Zeyla</p>
+      <p><b>Email:</b> zeyla@ejemplo.com</p>
+    </div>
+
+    <!-- PESO Y ALTURA -->
+    <div class="contenedor" id="peso">
+      <h1>⚖️ Control de Peso</h1>
+      <label>Peso (kg):</label>
+      <input type="number" id="pesoInput">
+      <label>Altura (m):</label>
+      <input type="number" step="0.01" id="alturaInput">
+      <button class="accion" onclick="calcularIMC()">Calcular IMC</button>
+      <p class="resultado-imc" id="resultadoIMC"></p>
+    </div>
+
+    <!-- EJERCICIOS -->
+    <div class="contenedor" id="ejercicios">
+      <h1>💪 Ejercicios recomendados</h1>
+      <p>Según tu alimentación y peso, aquí tienes sugerencias:</p>
+      <div class="imagenes">
+        <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png" alt="Correr">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046780.png" alt="Yoga">
+        <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="Pesas">
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="contenedor" id="historial">
+      <h1>📖 Historial</h1>
+      <div id="listaHistorial" class="historial"></div>
+      <button class="accion" onclick="descargarPDF()">Descargar PDF</button>
+    </div>
+
+    <!-- JUEGO -->
+    <div class="contenedor" id="juego">
+      <h1>🎮 Juego de Nutrición</h1>
+      <div class="pregunta" id="pregunta"></div>
+      <div id="respuestas"></div>
+      <p id="resultadoJuego"></p>
+      <button class="accion" onclick="siguientePregunta()">Siguiente</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    let historial = JSON.parse(localStorage.getItem("historial")) || [];
+    let preguntas = [
+      {q:"¿Cuál es la mejor bebida para hidratarse?",o:["Refresco","Agua","Café"],c:"Agua"},
+      {q:"¿Cuántas horas se recomienda dormir al día?",o:["4","6-8","12"],c:"6-8"},
+      {q:"¿Qué alimento es más saludable?",o:["Hamburguesa","Ensalada","Papas fritas"],c:"Ensalada"}
+    ];
+    let indicePregunta = 0;
+
+    function login(){
+      let usuario = document.getElementById("usuario").value;
+      let password = document.getElementById("password").value;
+      if(usuario==="zeyla" && password==="1234"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("menu").style.display="flex";
+        document.getElementById("formulario").style.display="block";
+      } else {
+        alert("Usuario o contraseña incorrectos ❌");
+      }
+    }
+
+    function cerrarSesion(){
+      document.getElementById("menu").style.display="none";
+      document.getElementById("formulario").style.display="none";
+      document.getElementById("perfil").style.display="none";
+      document.getElementById("peso").style.display="none";
+      document.getElementById("ejercicios").style.display="none";
+      document.getElementById("historial").style.display="none";
+      document.getElementById("juego").style.display="none";
+      document.getElementById("login").style.display="block";
+    }
+
+    function mostrar(id){
+      ["formulario","perfil","peso","ejercicios","historial","juego"].forEach(seccion=>{
+        document.getElementById(seccion).style.display="none";
+      });
+      document.getElementById(id).style.display="block";
+      if(id==="historial") mostrarHistorial();
+      if(id==="juego") mostrarPregunta();
+    }
+
+    function guardar(){
+      let registro = {
+        alimentos: document.getElementById("alimentos").value,
+        descanso: document.getElementById("descanso").value,
+        calorias: document.getElementById("calorias").value,
+        ejercicio: document.getElementById("ejercicio").value,
+        estado: document.getElementById("estado").value,
+        fecha: new Date().toLocaleString()
+      };
+      historial.push(registro);
+      localStorage.setItem("historial", JSON.stringify(historial));
+      alert("✅ Registro guardado");
+    }
+
+    function mostrarHistorial(){
+      let div = document.getElementById("listaHistorial");
+      div.innerHTML="";
+      historial.forEach(r=>{
+        div.innerHTML += `<p><b>${r.fecha}</b> - Alimentos: ${r.alimentos}, Sueño: ${r.descanso}h, Calorías: ${r.calorias}, Ejercicio: ${r.ejercicio}, Estado: ${r.estado}</p>`;
+      });
+    }
+
+    function descargarPDF(){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Historial de Registros", 10, 10);
+      historial.forEach((r,i)=>{
+        doc.text(`${r.fecha} - Alimentos: ${r.alimentos}, Sueño: ${r.descanso}h, Calorías: ${r.calorias}, Ejercicio: ${r.ejercicio}, Estado: ${r.estado}`,10,20+i*10);
+      });
+      doc.save("historial.pdf");
+    }
+
+    function calcularIMC(){
+      let peso = parseFloat(document.getElementById("pesoInput").value);
+      let altura = parseFloat(document.getElementById("alturaInput").value);
+      if(peso>0 && altura>0){
+        let imc = (peso/(altura*altura)).toFixed(2);
+        let estado="";
+        if(imc<18.5) estado="Bajo peso";
+        else if(imc<25) estado="Peso ideal";
+        else estado="Sobrepeso/Obesidad";
+        document.getElementById("resultadoIMC").innerText=`IMC: ${imc} - ${estado}`;
+      }
+    }
+
+    function mostrarPregunta(){
+      let p = preguntas[indicePregunta];
+      document.getElementById("pregunta").innerText = p.q;
+      let opciones = "";
+      p.o.forEach(op=>{
+        opciones += `<button class='accion' onclick="responder('${op}')">${op}</button> `;
+      });
+      document.getElementById("respuestas").innerHTML = opciones;
+    }
+
+    function responder(opcion){
+      let p = preguntas[indicePregunta];
+      if(opcion===p.c){
+        document.getElementById("resultadoJuego").innerText="✅ Correcto!";
+      } else {
+        document.getElementById("resultadoJuego").innerText="❌ Incorrecto. La respuesta era: "+p.c;
+      }
+    }
+
+    function siguientePregunta(){
+      indicePregunta++;
+      if(indicePregunta>=preguntas.length) indicePregunta=0;
+      document.getElementById("resultadoJuego").innerText="";
+      mostrarPregunta();
+    }
+  </script>
+</body>
+</html>
